@@ -1,8 +1,5 @@
 package org.example;
 
-import java.sql.SQLOutput;
-
-
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
@@ -18,7 +15,6 @@ public class Main {
         System.out.println("getDiscount " + receipt.getDiscount(25.50, 4, true));
         System.out.println("getTax " + receipt.getTax(25.50, 4, true));
         System.out.println("getTotalDue " + receipt.getTotalDue(25.50, 4, true, 0.8));
-
 
 
         double pricePerUnit = 25.50; // цена одной единицы товара
