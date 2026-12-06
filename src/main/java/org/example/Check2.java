@@ -1,4 +1,5 @@
 package org.example;
+// Homework 3
 
 public class Check2 {
 
@@ -14,9 +15,8 @@ public class Check2 {
         return totalWeight;
     }
 
-    public double getDelivery(int quantity, double weightPerUnit) {
+    public double getDelivery(double totalWeight) {
 
-        double totalWeight = getWeightPerUnit(quantity, weightPerUnit);
         double delivery = 5;
         if (totalWeight >= 2) {
             delivery = 12;
@@ -26,9 +26,8 @@ public class Check2 {
     }
 
 
-    public double getDiscount(double pricePerUnit, int quantity, boolean hasDiscount) {
+    public double getDiscount(double totalCost, boolean hasDiscount) {
 
-        double totalCost = getTotalCost(pricePerUnit, quantity);
         double discount = 0;
         if (totalCost >= 50 && hasDiscount) {
             discount = totalCost * 0.1;
@@ -36,10 +35,8 @@ public class Check2 {
         return discount;
     }
 
+    public double getTax(double totalCost, boolean hasDiscount) {
 
-    public double getTax(double pricePerUnit, int quantity, boolean hasDiscount) {
-
-        double totalCost = getTotalCost(pricePerUnit, quantity);
         double tax = 0;
         if (totalCost >= 100 && !hasDiscount) {
             tax = totalCost * 0.1;
@@ -47,17 +44,15 @@ public class Check2 {
         return tax;
     }
 
-    public double getTotalDue(double pricePerUnit, int quantity, boolean hasDiscount, double weightPerUnit) {
-        double totalCost = getTotalCost(pricePerUnit, quantity);
+    public double getTotalDue(double totalCost, boolean hasDiscount, double totalWeightUnit) {
+
         double discount = 0;
         if (totalCost >= 50 && hasDiscount) {
             discount = totalCost * 0.1;
         }
-        double totalWeight = getWeightPerUnit(quantity, weightPerUnit);
-
 
         double delivery = 5;
-        if (totalWeight >= 2) {
+        if (totalWeightUnit >= 2) {
             delivery = 12;
         }
         double tax = 0;
